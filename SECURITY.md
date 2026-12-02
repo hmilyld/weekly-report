@@ -49,8 +49,9 @@ cd frontend && pnpm audit --prod --registry https://registry.npmjs.org
 | `python-jose` 3.5.0 | PYSEC-2026-4298：HMAC 初始化接受未加 PEM 包装的非对称公钥；在算法未显式限制时，可用服务公钥伪造 HS256 Token | 本项目仅使用 HS256 与对称密钥，`jwt.decode(..., algorithms=[...])` 显式限制算法，且不配置非对称密钥，该路径不可达。根治方案为迁移到 PyJWT |
 | `ecdsa` 0.19.2 | PYSEC-2026-1325：P-256 曲线上的 Minerva 时序攻击，仅在调用 `SigningKey.sign_digest()` 时成立 | 项目不生成也不校验 ECDSA 签名；该包仅为 python-jose 的传递依赖，不在执行路径上 |
 | `starlette` | 旧版本存在 7 条 PYSEC 公告 | 已随 FastAPI 0.165.0 升级到 1.10.0，全部修复 |
-| `react-router` | 旧版本存在开放重定向与 SSR 水合构造器注入公告 | 已升级到 7.18.6，公告全部修复 |
-| `passlib` 1.7.4（配合 `bcrypt` 4.0.1） | 上游自 2020 年起不再维护 | 版本被显式钉住以保持登录可用；Dependabot 已忽略 bcrypt 的更新，迁离 passlib 前不再升级 |
+| `react-router` | 旧版本存在开放重定向与 SSR 水合构造器注入公告 | 已升级到 7.18.7，公告全部修复 |
+
+`passlib` 已从 1.7.4 升级到 1.9.5：1.7.5–1.9.4 曾以 `libpass` 名义发布，1.9.5 起回到 `passlib` 包名，由新维护者接手并修好了 `bcrypt` 后端探测。该版本要求 Python ≥ 3.11，与项目最低版本一致；旧哈希（`$2b$`）可继续验证。`bcrypt` 的版本更新已恢复由 Dependabot 跟进。
 
 ## 处理流程
 

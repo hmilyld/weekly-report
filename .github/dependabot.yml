@@ -18,11 +18,6 @@ updates:
         update-types:
           - minor
           - patch
-    ignore:
-      # passlib 1.7.4 已停止维护：bcrypt 5 会让哈希初始化直接抛 ValueError（登录全挂），
-      # bcrypt ≥4.1 虽能工作但每次加载后端都会打印 "error reading bcrypt version" 堆栈。
-      # 在迁离 passlib 之前，bcrypt 的所有版本更新都跳过。
-      - dependency-name: bcrypt
 
   - package-ecosystem: npm
     directory: /frontend
