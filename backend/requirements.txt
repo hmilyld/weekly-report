@@ -1,12 +1,12 @@
-fastapi==0.165.0
+fastapi==0.165.1
 uvicorn[standard]==0.55.0
-sqlalchemy==2.1.9
+sqlalchemy==2.1.10
 # 3.4.0+ fixes CVE-2024-33663 and CVE-2024-33664
 python-jose[cryptography]==3.5.0
-passlib[bcrypt]==1.9.5
+passlib[bcrypt]==1.9.6
 bcrypt==4.0.1
 python-dotenv==1.2.4
 httpx==0.29.0
 pydantic==2.14.4
-pydantic-settings==2.16.3
+pydantic-settings==2.16.4
 cryptography==50.0.2
